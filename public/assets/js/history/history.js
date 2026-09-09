@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded',()=>{const input=document.querySelector('[data-history-filter]');const rows=[...document.querySelectorAll('[data-history-row]')];input?.addEventListener('input',()=>{const q=input.value.toLowerCase().trim();rows.forEach(row=>row.hidden=q!==''&&!row.textContent.toLowerCase().includes(q));});});

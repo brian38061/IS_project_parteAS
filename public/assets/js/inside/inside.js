@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded',()=>{const time=document.querySelector('[data-live-time]');if(time){const tick=()=>time.textContent=new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});tick();setInterval(tick,30000);}});

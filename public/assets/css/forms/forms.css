@@ -1,0 +1,220 @@
+/* Stepper común inspirado en las pestañas de alta de FieldService. */
+.form-stepper {
+    width: min(100%, 980px);
+    margin: 0 auto 18px;
+    padding: 6px;
+    border: 1px solid #d8e3ed;
+    border-radius: 14px;
+    background: #f7fafc;
+    box-shadow: 0 5px 15px rgba(28, 55, 78, .045);
+}
+
+.form-stepper-nav {
+    display: grid;
+    grid-template-columns: repeat(var(--form-step-count, 3), minmax(0, 1fr));
+    gap: 6px;
+}
+
+.form-stepper-tab {
+    display: grid;
+    grid-template-columns: 28px 20px minmax(0, 1fr);
+    min-width: 0;
+    min-height: 58px;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 10px;
+    border: 1px solid #dbe3e7;
+    border-radius: 11px;
+    background: #fff;
+    color: #5f7288;
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+    transition: border-color .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.form-stepper-tab:hover,
+.form-stepper-tab:focus-visible {
+    border-color: var(--primary);
+    background: #f4fbfd;
+    color: var(--primary);
+    outline: none;
+    transform: translateY(-1px);
+}
+
+.form-stepper-tab.is-active {
+    border-color: var(--primary);
+    background: linear-gradient(135deg, #e6f6fa, #f9fcfd);
+    color: var(--primary-deep);
+    box-shadow: 0 0 0 2px rgba(2, 103, 141, .08), 0 5px 13px rgba(2, 103, 141, .1);
+}
+
+.form-stepper-tab.is-complete {
+    border-color: rgba(111, 29, 7, .28);
+    color: var(--escom-accent);
+}
+
+.form-stepper-number {
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    border-radius: 9px;
+    background: #edf3f7;
+    color: #60758d;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.form-stepper-tab.is-active .form-stepper-number {
+    background: var(--primary);
+    color: #fff;
+}
+
+.form-stepper-tab.is-complete .form-stepper-number {
+    background: var(--escom-accent);
+    color: #fff;
+}
+
+.form-stepper-icon {
+    color: #8494a3;
+    font-size: 13px;
+    text-align: center;
+}
+
+.form-stepper-tab.is-active .form-stepper-icon { color: var(--primary); }
+.form-stepper-tab.is-complete .form-stepper-icon { color: var(--escom-accent); }
+
+.form-stepper-copy {
+    display: block;
+    min-width: 0;
+}
+
+.form-stepper-copy strong,
+.form-stepper-copy small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.form-stepper-copy strong {
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+.form-stepper-copy small {
+    margin-top: 3px;
+    color: #8090a0;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.form-stepper-tab.is-active .form-stepper-copy small { color: #4f7b87; }
+.form-stepper-tab.is-complete .form-stepper-copy small { color: #936653; }
+
+.form-stepper-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 5px 1px;
+    color: #8291a0;
+    font-size: 10px;
+}
+
+.form-stepper-footer span { display: inline-flex; align-items: center; gap: 6px; }
+.form-stepper-footer i { color: var(--escom-accent); }
+.form-stepper-footer strong { color: var(--primary); font-size: 10px; }
+
+.form-wizard-panel[hidden] { display: none !important; }
+.form-wizard-panel.is-active { animation: formStepEnter .22s ease both; }
+
+.form-wizard-panel-heading {
+    margin: 0 0 17px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(111, 29, 7, .18);
+}
+
+.form-wizard-panel-heading h3 { margin: 0 0 4px; color: var(--primary-deep); font-size: 17px; }
+.form-wizard-panel-heading p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+.form-wizard-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(111, 29, 7, .16);
+}
+
+.form-wizard-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.form-wizard-footer .btn[disabled] { cursor: not-allowed; opacity: .45; }
+
+.form-wizard-context {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    padding: 12px 13px;
+    border: 1px solid rgba(2, 103, 141, .16);
+    border-radius: 11px;
+    background: var(--primary-soft);
+    color: var(--primary-deep);
+}
+
+.form-wizard-context > i {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    place-items: center;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--primary);
+}
+
+.form-wizard-context strong,
+.form-wizard-context small { display: block; }
+.form-wizard-context strong { font-size: 12px; }
+.form-wizard-context small { margin-top: 3px; color: #5c7d89; font-size: 11px; }
+
+.form-wizard-review {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 8px;
+}
+
+.form-wizard-review-item {
+    min-width: 0;
+    padding: 10px 11px;
+    border: 1px solid #dbe5ea;
+    border-radius: 10px;
+    background: #fbfdfe;
+}
+
+.form-wizard-review-item small,
+.form-wizard-review-item strong { display: block; }
+.form-wizard-review-item small { color: #8291a0; font-size: 10px; font-weight: 700; }
+.form-wizard-review-item strong { overflow: hidden; margin-top: 4px; color: var(--primary-deep); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+
+@keyframes formStepEnter { from { opacity: .5; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 700px) {
+    .form-stepper { overflow: hidden; }
+    .form-stepper-nav { display: flex; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
+    .form-stepper-tab { min-width: 185px; }
+    .form-stepper-footer { font-size: 9px; }
+    .form-wizard-footer { align-items: stretch; flex-direction: column; }
+    .form-wizard-actions { width: 100%; margin-left: 0; }
+    .form-wizard-actions > .btn { flex: 1; }
+}
+
+@media (max-width: 480px) {
+    .form-stepper-tab { min-width: 170px; grid-template-columns: 27px 18px minmax(0, 1fr); gap: 6px; padding-right: 8px; padding-left: 8px; }
+    .form-stepper-copy strong { font-size: 10px; }
+    .form-wizard-review { grid-template-columns: 1fr; }
+}

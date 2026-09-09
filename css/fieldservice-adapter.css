@@ -1,0 +1,15 @@
+@import url('../public/assets/css/fieldservice-adapter.css?v=20260828-kpi-standard');
+
+/* Override local: el panel de validación debe conservar su contraste oscuro
+   después de la hoja global importada. */
+body[data-module="qr"] .qr-security {
+    background: linear-gradient(155deg, var(--primary-deep), var(--primary)) !important;
+    color: #E5F6FA;
+}
+
+/* En el modo contraído los tooltips de navegación deben poder salir de la
+   columna del sidebar y mostrarse sobre el contenido principal. */
+@media (min-width: 721px) {
+    body.sidebar-collapsed .app-shell { overflow: visible; }
+    body.sidebar-collapsed .sidebar { overflow: visible; }
+}
