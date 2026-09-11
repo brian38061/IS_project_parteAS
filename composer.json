@@ -1,0 +1,8 @@
+{
+  "name": "ipn/control-motocicletas",
+  "description": "Sistema MVC para control y registro de motocicletas del IPN",
+  "type": "project",
+  "require": {
+    "php": ">=8.1"
+  }
+}

@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.users-table select').forEach(select=>select.addEventListener('change',()=>{if(select.value&& !confirm('¿Confirmas el cambio de estado?')){select.value='';}}));});

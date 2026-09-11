@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 *.iml
 .gradle
 /local.properties
@@ -13,3 +14,12 @@
 .externalNativeBuild
 .cxx
 local.properties
+=======
+/vendor/
+/.env
+/storage/logs/*
+/storage/uploads/*
+!storage/logs/.gitkeep
+!storage/uploads/.gitkeep
+
+>>>>>>> d6da48ef80d0cdd92699f19f4b79f92908d4c12f
