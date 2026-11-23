@@ -1,0 +1,251 @@
+PLAN DE PRUEBAS — APP USER (alumno / docente)
+Control de Motos ESCOM
+Fecha: 26/10/2026
+
+Alcance: pruebas funcionales en el celular contra el backend local.
+Las pruebas de QA formales (casos límite, estrés, seguridad, compatibilidad,
+distintos dispositivos) quedan para después.
+
+Marca cada prueba con [OK] o [FALLA]. Si falla, anota qué viste.
+
+
+======================================================================
+0. PREPARACIÓN (hacer antes de cada sesión de pruebas)
+======================================================================
+
+[ ] 0.1  Arrancar el backend (carpeta Desktop\controlmotos-backend) desde
+         IntelliJ o con:  gradlew.bat bootRun
+         Esperar la línea "Started ControlmotosBackendApplicationKt".
+[ ] 0.2  Conectar el celular por USB y abrir el túnel:
+         C:\Users\Brian\AppData\Local\Android\Sdk\platform-tools\adb.exe reverse tcp:8080 tcp:8080
+         (repetirlo cada vez que se desconecte el cable)
+[ ] 0.3  Instalar la app user (Android Studio, variante userDebug).
+[ ] 0.4  Tener a la vista la consola del backend: ahí aparecen los códigos
+         de recuperación de contraseña.
+
+IMPORTANTE: el backend guarda todo en memoria. Al reiniciarlo, las cuentas,
+motos, historial y contraseñas vuelven a su estado inicial. Si una prueba
+cambia datos (baja de moto, cambio de contraseña), reinicia el backend
+antes de repetirla.
+
+Cuentas de prueba (contraseña 123456):
+  alumno@alumno.ipn.mx     moto APROBADA (ABC-123), 4 eventos en historial
+  docente@ipn.mx           moto APROBADA (XYZ-987), 2 eventos en historial
+  nuevo@alumno.ipn.mx      sin moto (tiene historial de una moto dada de baja)
+  revision@alumno.ipn.mx   moto PENDIENTE (REV-2024)
+  rechazada@alumno.ipn.mx  moto RECHAZADA (RCH-0007), con motivo
+  baja@alumno.ipn.mx       cuenta NO vigente (el login debe rechazarla)
+  Para crear cuenta: libre@alumno.ipn.mx con boleta 2023630004
+
+Cuentas del guardia (app guard):
+  12345 / 12345            siempre pide cambiar la contraseña (demostración)
+  67890 / guardia2026      entra directo a elegir estacionamiento y al menú
+
+
+======================================================================
+PARTE A. RECORRIDO FUNCIONAL (que cada función haga lo básico)
+======================================================================
+
+A1. INICIAR SESIÓN
+[ ] A1.1  Entrar con alumno@alumno.ipn.mx / 123456
+          -> abre "Mi credencial" (QR), porque la moto está aprobada.
+[ ] A1.2  Cerrar sesión (Perfil > Cerrar sesión) y entrar con
+          revision@alumno.ipn.mx -> abre "Mi motocicleta" en "En revisión".
+[ ] A1.3  Entrar con rechazada@alumno.ipn.mx -> abre "Mi motocicleta" en
+          "Rechazada" y muestra el motivo.
+[ ] A1.4  Entrar con nuevo@alumno.ipn.mx -> abre "Registrar motocicleta".
+
+A2. CREAR CUENTA (paso 1 de 2)
+[ ] A2.1  En el login tocar "Crear cuenta". Registrar libre@alumno.ipn.mx,
+          boleta 2023630004, contraseña de 8 o más caracteres sin la boleta.
+          -> pasa a "Registrar motocicleta".
+
+A3. REGISTRAR MOTOCICLETA (paso 2 de 2)
+[ ] A3.1  Con la cuenta recién creada: capturar placa, marca, modelo, color,
+          tomar o elegir la foto y la tarjeta (imagen o PDF). Enviar.
+          -> pasa a "Mi motocicleta" en estado "En revisión".
+          (No hay panel para aprobarla todavía: se queda en revisión.)
+
+A4. MI MOTOCICLETA
+[ ] A4.1  Con alumno@: barra inferior > "Mi moto". Se ven placa, marca,
+          modelo, color e insignia "Aprobada". La barra inferior está visible.
+[ ] A4.2  Con revision@: se ve el aviso de revisión y "Cancelar solicitud".
+          NO hay barra inferior.
+[ ] A4.3  Con rechazada@: se ve el motivo del rechazo y "Registrar de nuevo".
+          NO hay barra inferior.
+
+A5. MI QR (Mi credencial)
+[ ] A5.1  Con alumno@: se ve un QR, la insignia
+          "Vigente · se renueva en 00:30" contando hacia atrás, el nombre,
+          el correo y la placa ABC-123. NO se ve la boleta.
+[ ] A5.2  Esperar a que la cuenta llegue a 0: aparece "Renovando código…" y
+          luego un QR distinto con la cuenta otra vez en 00:30.
+[ ] A5.3  Intentar una captura de pantalla: el sistema debe impedirla o
+          guardarla en negro.
+[ ] A5.4  Escanear el QR con la cámara de otro celular (cualquier lector):
+          debe leerse un texto largo con un punto en medio (es el token).
+          (Que la caseta lo valide se probará cuando se conecte la app del
+          guardia.)
+
+A6. HISTORIAL
+[ ] A6.1  Con alumno@: barra inferior > "Historial". Se ven 4 registros
+          agrupados por día ("Ayer" y el día anterior, por ejemplo
+          "Sábado 24 de octubre"), del más reciente al más antiguo.
+[ ] A6.2  Cada registro muestra: Entrada o Salida (con ícono y color
+          distintos), la caseta (Caseta Eje Central o Caseta Wilfrido
+          Massieu), "Placa ABC-123" y la hora (por ejemplo 07:55).
+[ ] A6.3  Filtro "Entradas": solo entradas. "Salidas": solo salidas.
+          "Todo": todas otra vez.
+[ ] A6.4  Con docente@: 2 registros con la placa XYZ-987.
+
+A7. PERFIL
+[ ] A7.1  Desde Mi QR, tocar el ícono de perfil (arriba a la derecha):
+          se ven nombre, iniciales, vigencia, correo y la tarjeta de la moto.
+          No aparece "Alumno" ni la boleta.
+[ ] A7.2  Regresar (flecha o botón atrás) -> vuelve a Mi QR.
+[ ] A7.3  Repetir desde Mi moto y desde Historial: Perfil regresa a la
+          pantalla de la que se abrió.
+[ ] A7.4  Con nuevo@: Perfil muestra "Sin motocicleta" y el botón para
+          registrar una.
+[ ] A7.5  "Cerrar sesión" -> regresa al login.
+
+A8. RECUPERAR CONTRASEÑA
+[ ] A8.1  En el login escribir nuevo@alumno.ipn.mx y tocar
+          "¿Olvidaste tu contraseña?" -> abre el paso 1 con el correo ya
+          escrito.
+[ ] A8.2  "Enviar código" -> pasa al paso 2. En la consola del backend
+          aparece "Código de recuperación para nuevo@alumno.ipn.mx: NNNNNN".
+[ ] A8.3  Escribir ese código, una contraseña nueva de 8+ caracteres y
+          confirmarla. "Guardar contraseña" -> mensaje "Listo. Inicia sesión
+          con tu nueva contraseña." y regresa al login.
+[ ] A8.4  Entrar con la contraseña nueva: funciona.
+[ ] A8.5  Entrar con 123456: ya no funciona ("Correo o contraseña
+          incorrectos").
+
+A9. BAJA DE MOTOCICLETA (hacer al final: cambia los datos)
+[ ] A9.1  Con alumno@: Mi moto > "Dar de baja esta motocicleta" > aparece
+          el diálogo > "Cancelar" -> no pasa nada.
+[ ] A9.2  Repetir y confirmar "Dar de baja" -> pasa a "Registrar
+          motocicleta".
+[ ] A9.3  Registrar otra moto -> queda "En revisión" y el QR ya no está
+          disponible (no hay barra inferior).
+
+
+======================================================================
+PARTE B. PRUEBAS MÁS ESPECÍFICAS (mensajes de error y casos comunes)
+======================================================================
+
+B1. LOGIN
+[ ] B1.1  Campos vacíos -> "Completa correo y contraseña".
+[ ] B1.2  Correo no institucional (ej. alguien@gmail.com) -> pide usar el
+          correo institucional.
+[ ] B1.3  Contraseña equivocada -> "Correo o contraseña incorrectos".
+[ ] B1.4  baja@alumno.ipn.mx -> "Tu cuenta no está vigente...".
+[ ] B1.5  Con el backend APAGADO -> "No se pudo conectar al servidor"
+          (la app no se cierra).
+[ ] B1.6  El ícono del ojo muestra y oculta la contraseña.
+
+B2. CREAR CUENTA
+[ ] B2.1  Correo que ya tiene cuenta (alumno@) -> aviso de que ya existe.
+[ ] B2.2  Boleta que no corresponde al correo -> aviso de que los datos no
+          coinciden con el padrón.
+[ ] B2.3  exalumno@alumno.ipn.mx con boleta 2018630005 -> inscripción no
+          vigente.
+[ ] B2.4  Contraseña de menos de 8 caracteres o que contiene la boleta ->
+          se rechaza con un mensaje claro.
+
+B3. REGISTRAR MOTOCICLETA
+[ ] B3.1  Enviar sin foto o sin tarjeta -> pide el archivo que falta.
+[ ] B3.2  Placa ya registrada (ej. XYZ-987) -> aviso de placa duplicada.
+[ ] B3.3  Tarjeta en PDF -> se acepta.
+
+B4. MI QR
+[ ] B4.1  Mandar la app a segundo plano (botón de inicio) 1 minuto y
+          volver: aparece un QR nuevo con la cuenta en 00:30 (no uno vencido).
+[ ] B4.2  Ir a Historial y regresar a Mi QR: se genera un QR nuevo.
+[ ] B4.3  Apagar el backend con el QR en pantalla: al llegar a 0 el QR
+          desaparece y sale "No se pudo conectar al servidor" con
+          "Reintentar". Encender el backend y tocar "Reintentar": vuelve
+          el QR.
+[ ] B4.4  Después de salir de Mi QR, en Mi moto o Historial SÍ se pueden
+          tomar capturas de pantalla (el bloqueo es solo para el QR).
+[ ] B4.5  En Mi QR, el botón atrás del celular cierra la sesión (igual que
+          en Mi moto).
+
+B5. HISTORIAL
+[ ] B5.1  Con el filtro "Salidas" activo, salir a Mi QR y volver: la lista
+          se recarga (y el filtro puede seguir puesto).
+[ ] B5.2  Apagar el backend y abrir Historial -> mensaje de error con
+          "Reintentar". Encenderlo y reintentar -> carga la lista.
+[ ] B5.3  El botón atrás del celular en Historial regresa a Mi QR.
+[ ] B5.4  Cuando haya un filtro sin resultados, aparece el texto
+          correspondiente ("No tienes salidas registradas.").
+[ ] B5.5  Las horas se ven en hora del centro de México aunque el celular
+          esté en otra zona horaria (cambiar la zona en Ajustes y revisar).
+
+B6. RECUPERAR CONTRASEÑA
+[ ] B6.1  Paso 1 con correo no institucional -> pide correo institucional.
+[ ] B6.2  Paso 1 con un correo institucional que NO tiene cuenta
+          (ej. noexiste@alumno.ipn.mx) -> pasa igual al paso 2 (a propósito,
+          para no revelar qué correos existen). En la consola no aparece
+          código.
+[ ] B6.3  Regresar del paso 2 al paso 1 y volver a "Enviar código" antes de
+          45 s -> "Ya pediste un código hace poco...".
+[ ] B6.4  En el paso 2, "Reenviar en 0:45" cuenta hacia atrás; al llegar a
+          0 aparece "Reenviar código". Al tocarlo -> "Te enviamos un código
+          nuevo..." y en la consola sale otro código. El código anterior ya
+          no sirve.
+[ ] B6.5  Código de menos de 6 dígitos -> "Escribe el código de 6 dígitos".
+          El campo no acepta letras.
+[ ] B6.6  Contraseñas distintas en los dos campos -> "Las contraseñas no
+          coinciden".
+[ ] B6.7  Contraseña de menos de 8 caracteres -> mensaje de mínimo 8.
+[ ] B6.8  Contraseña que contiene la boleta (para nuevo@: 2022630002) ->
+          mensaje "...no puede incluir tu boleta".
+[ ] B6.9  Código incorrecto -> "El código es incorrecto o ya venció".
+          Repetirlo 5 veces -> "Hiciste demasiados intentos. Pide un código
+          nuevo."
+[ ] B6.10 Iniciar sesión en el celular con una cuenta, cambiarle la
+          contraseña por recuperación (desde otra instalación o reiniciando
+          el flujo) y volver a usar la sesión vieja -> "Tu sesión expiró" y
+          regresa al login (el cambio cierra las sesiones abiertas).
+
+B7. CAMBIO DE CUENTA Y NAVEGACIÓN
+[ ] B7.1  Entrar con alumno@, ver Mi moto y Perfil, cerrar sesión y entrar
+          con docente@: Mi moto, Perfil, QR e Historial muestran los datos
+          de docente@ (no los de alumno@).
+[ ] B7.2  Dar de baja la moto y registrar otra: Mi moto muestra la NUEVA
+          moto, no la anterior.
+[ ] B7.3  Girar el celular en cada pantalla y anotar qué pasa (hoy la app
+          puede regresar al login al girar; solo anotarlo).
+
+B8. TEXTOS Y ASPECTO
+[ ] B8.1  Ningún mensaje muestra nombres técnicos (excepciones, "HTTP",
+          "null", etc.). Los errores del servidor desconocidos se ven como
+          "Error del servidor (código)".
+[ ] B8.2  El texto sobre botones azul pastel es azul oscuro, nunca blanco.
+[ ] B8.3  Comparar cada pantalla con su mockup en docs/mockups/ (estructura,
+          textos y espacios; los colores son los azules de la app).
+
+
+B9. APP DEL GUARDIA (login)
+[ ] B9.1  Entrar con 12345 / 12345 -> pide cambiar la contraseña. Cambiarla
+          -> pasa a elegir estacionamiento. (El cambio no se guarda: la
+          próxima vez se vuelve a entrar con 12345 y lo vuelve a pedir.)
+[ ] B9.2  Entrar con 67890 / guardia2026 -> NO pide cambiar la contraseña;
+          pasa a elegir estacionamiento (Eje Central o Wilfrido Massieu) y
+          luego al menú principal.
+[ ] B9.3  67890 con una contraseña equivocada -> "Matricula o contraseña
+          incorrectos".
+
+
+======================================================================
+LO QUE TODAVÍA NO SE PUEDE PROBAR
+======================================================================
+- Escanear el QR en la caseta y que se registre una entrada o salida nueva:
+  la app del guardia aún no usa la cámara ni llama al backend
+  (POST /api/v1/guard/acceso). Por eso el historial solo muestra los
+  eventos de prueba que ya trae el backend.
+- Aprobar o rechazar motos: el panel web del administrador no existe.
+- Recibir el código de recuperación por correo: en el prototipo sale en la
+  consola del backend.

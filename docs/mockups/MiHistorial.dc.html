@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mi historial</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;background:#F4F1EC;}
+a{color:#7A1B3D;}a:hover{color:#5C1230;}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F4F1EC; overflow: hidden;">
+
+  <div style="height: 64px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: #FFFFFF; border-bottom: 1px solid #E4DDD3;">
+    <h1 style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 19px; font-weight: 600; color: #171310;">Mi historial</h1>
+    <a href="Perfil.dc.html" aria-label="Mi perfil" style="margin-left: auto; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #171310;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c0-3.6 3.1-5.5 7-5.5s7 1.9 7 5.5"></path></svg>
+    </a>
+  </div>
+
+  <div style="display: flex; gap: 8px; padding: 14px 20px 4px;">
+    <button type="button" style="height: 40px; padding: 0 16px; border: 1px solid {{accent}}; border-radius: 999px; background: {{accent}}; color: #FFFFFF; font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer;">Todo</button>
+    <button type="button" style="height: 40px; padding: 0 16px; border: 1px solid #DCD5CB; border-radius: 999px; background: #FFFFFF; color: #3B3631; font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer;">Entradas</button>
+    <button type="button" style="height: 40px; padding: 0 16px; border: 1px solid #DCD5CB; border-radius: 999px; background: #FFFFFF; color: #3B3631; font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer;">Salidas</button>
+  </div>
+
+  <div style="flex-grow: 1; padding: 12px 20px 8px; display: flex; flex-direction: column; gap: 10px; overflow: hidden;">
+
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5750;">Hoy</span>
+
+    <div style="background: #FFFFFF; border: 1px solid #E7E0D6; border-radius: 14px; display: flex; align-items: center; gap: 14px; padding: 14px 16px;">
+      <span style="width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; background: #E8F2EC; display: flex; align-items: center; justify-content: center; color: #14502F;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v13"></path><path d="M7 13l5 5 5-5"></path></svg>
+      </span>
+      <div style="display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 15px; font-weight: 600; color: #171310;">Entrada</span>
+        <span style="font-size: 13px; color: #5E5750;">Caseta Eje Central</span>
+      </div>
+      <span style="margin-left: auto; font-family: 'Archivo', sans-serif; font-size: 16px; font-weight: 600; color: #171310;">08:14</span>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #E7E0D6; border-radius: 14px; display: flex; align-items: center; gap: 14px; padding: 14px 16px;">
+      <span style="width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; background: #F6E9EE; display: flex; align-items: center; justify-content: center; color: #6B1A37;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V6"></path><path d="M7 11l5-5 5 5"></path></svg>
+      </span>
+      <div style="display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 15px; font-weight: 600; color: #171310;">Salida</span>
+        <span style="font-size: 13px; color: #5E5750;">Caseta Wilfrido Massieu</span>
+      </div>
+      <span style="margin-left: auto; font-family: 'Archivo', sans-serif; font-size: 16px; font-weight: 600; color: #171310;">14:02</span>
+    </div>
+
+    <span style="margin-top: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5750;">Ayer</span>
+
+    <div style="background: #FFFFFF; border: 1px solid #E7E0D6; border-radius: 14px; display: flex; align-items: center; gap: 14px; padding: 14px 16px;">
+      <span style="width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; background: #E8F2EC; display: flex; align-items: center; justify-content: center; color: #14502F;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v13"></path><path d="M7 13l5 5 5-5"></path></svg>
+      </span>
+      <div style="display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 15px; font-weight: 600; color: #171310;">Entrada</span>
+        <span style="font-size: 13px; color: #5E5750;">Caseta Eje Central</span>
+      </div>
+      <span style="margin-left: auto; font-family: 'Archivo', sans-serif; font-size: 16px; font-weight: 600; color: #171310;">07:58</span>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #E7E0D6; border-radius: 14px; display: flex; align-items: center; gap: 14px; padding: 14px 16px;">
+      <span style="width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; background: #F6E9EE; display: flex; align-items: center; justify-content: center; color: #6B1A37;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V6"></path><path d="M7 11l5-5 5 5"></path></svg>
+      </span>
+      <div style="display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 15px; font-weight: 600; color: #171310;">Salida</span>
+        <span style="font-size: 13px; color: #5E5750;">Caseta Eje Central</span>
+      </div>
+      <span style="margin-left: auto; font-family: 'Archivo', sans-serif; font-size: 16px; font-weight: 600; color: #171310;">15:20</span>
+    </div>
+
+    <p style="margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: #5E5750; text-align: center;">La hora la registra el servidor al momento del escaneo.</p>
+
+  </div>
+
+  <nav style="margin-top: auto; display: flex; border-top: 1px solid #E4DDD3; background: #FFFFFF; padding: 6px 6px 14px;">
+    <a href="MiQR.dc.html" style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 0; color: #5E5750; font-size: 11px; font-weight: 600;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><path d="M14 14h3v3h-3z"></path><path d="M20 17v4"></path></svg>
+      <span>Mi QR</span>
+    </a>
+    <a href="MiMoto.dc.html" style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 0; color: #5E5750; font-size: 11px; font-weight: 600;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="16.5" r="3.5"></circle><circle cx="18.5" cy="16.5" r="3.5"></circle><path d="M5.5 16.5h5l4-7h3"></path><path d="M12 9.5l3 4"></path></svg>
+      <span>Mi moto</span>
+    </a>
+    <a href="MiHistorial.dc.html" aria-current="page" style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 0; color: {{accent}}; font-size: 11px; font-weight: 600;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+      <span>Historial</span>
+    </a>
+  </nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7A1B3D","options":["#7A1B3D","#143A5C","#1C6B46","#141413"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#7A1B3D' };
+  }
+}
+</script>
+</body>
+</html>

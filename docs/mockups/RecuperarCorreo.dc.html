@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Recuperar contraseña</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;background:#F2F7F9;}
+a{color:#256C85;}a:hover{color:#1B5368;}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F7F9; overflow: hidden;">
+
+  <div style="height: 64px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: #FFFFFF; border-bottom: 1px solid #C9D4DA;">
+    <a href="Main.dc.html" aria-label="Regresar" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1B1F22;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+    </a>
+    <h1 style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 19px; font-weight: 600; color: #1B1F22;">Recuperar contraseña</h1>
+    <span style="margin-left: auto; font-size: 12px; font-weight: 600; color: #55616A;">Paso 1 de 2</span>
+  </div>
+
+  <div style="flex-grow: 1; padding: 32px 20px 20px; display: flex; flex-direction: column; gap: 18px;">
+
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; padding-bottom: 6px;">
+      <span style="width: 72px; height: 72px; border-radius: 50%; background: {{accent}}; display: flex; align-items: center; justify-content: center; color: #14303B;">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3.5 7l8.5 6 8.5-6"></path></svg>
+      </span>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;">
+        <span style="font-family: 'Archivo', sans-serif; font-size: 22px; font-weight: 700; color: #1B1F22;">¿Olvidaste tu contraseña?</span>
+        <span style="font-size: 14px; line-height: 1.5; color: #55616A;">Escribe tu correo institucional y te enviamos un código para crear una nueva.</span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <label for="correo" style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #55616A;">Correo institucional</label>
+      <input id="correo" type="email" placeholder="tu.cuenta@alumno.ipn.mx" style="height: 52px; box-sizing: border-box; border: 1px solid #C9D4DA; border-radius: 12px; padding: 0 14px; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; color: #1B1F22; background: #FFFFFF;">
+    </div>
+
+    <a href="RecuperarCodigo.dc.html" style="height: 52px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: {{accent}}; color: #14303B; font-family: 'Archivo', sans-serif; font-size: 16px; font-weight: 600; text-decoration: none;">Enviar código</a>
+
+    <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #55616A; text-align: center;">Si el correo está registrado, recibirás el código en unos minutos. Revisa también tu carpeta de spam.</p>
+
+    <a href="Main.dc.html" style="align-self: center; margin-top: auto; padding: 8px; font-size: 14px; font-weight: 500;">Volver a iniciar sesión</a>
+
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#5FADC7","options":["#5FADC7","#7A1B3D","#1C6B46","#141413"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#5FADC7' };
+  }
+}
+</script>
+</body>
+</html>

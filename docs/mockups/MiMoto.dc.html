@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mi motocicleta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;background:#F4F1EC;}
+a{color:#7A1B3D;}a:hover{color:#5C1230;}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F4F1EC; overflow: hidden;">
+
+  <div style="height: 64px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: #FFFFFF; border-bottom: 1px solid #E4DDD3;">
+    <h1 style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 19px; font-weight: 600; color: #171310;">Mi motocicleta</h1>
+    <a href="#perfil" aria-label="Mi perfil" style="margin-left: auto; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #171310;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c0-3.6 3.1-5.5 7-5.5s7 1.9 7 5.5"></path></svg>
+    </a>
+  </div>
+
+  <div style="flex-grow: 1; padding: 20px; display: flex; flex-direction: column; gap: 16px;">
+
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <span style="display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; background: #E8F2EC; border-radius: 999px; font-size: 13px; font-weight: 600; color: #14502F;">
+        <span style="width: 8px; height: 8px; border-radius: 50%; background: #1C6B46;"></span>
+        Aprobada
+      </span>
+      <span style="font-size: 12px; color: #5E5750;">desde el 12 sep 2026</span>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #E7E0D6; border-radius: 18px; overflow: hidden;">
+      <div style="height: 168px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: #EFEAE2; color: #5E5750;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"></rect><path d="M8.5 7l1.4-2.5h4.2L15.5 7"></path><circle cx="12" cy="13.5" r="3.4"></circle></svg>
+        <span style="font-size: 12px;">[FOTO DE LA MOTOCICLETA]</span>
+      </div>
+
+      <div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; flex-direction: column; gap: 3px;">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5750;">Placa</span>
+          <span style="font-family: 'Archivo', sans-serif; font-size: 28px; font-weight: 700; letter-spacing: 0.08em; color: #171310;">ABC-123</span>
+        </div>
+        <div style="height: 1px; background: #EDE7DE;"></div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;">
+          <div style="display: flex; flex-direction: column; gap: 3px;">
+            <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5750;">Marca y modelo</span>
+            <span style="font-size: 15px; color: #171310;">Italika FT150 · 2021</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 3px;">
+            <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5750;">Color</span>
+            <span style="font-size: 15px; color: #171310;">Negro</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <button type="button" style="height: 52px; border: 1.5px solid {{accent}}; border-radius: 12px; background: transparent; color: {{accent}}; font-family: 'Archivo', sans-serif; font-size: 15px; font-weight: 600; cursor: pointer;">Dar de baja esta motocicleta</button>
+      <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #5E5750; text-align: center;">Tu historial se conserva. Tu QR deja de servir y podrás registrar otra moto después.</p>
+    </div>
+
+  </div>
+
+  <nav style="margin-top: auto; display: flex; border-top: 1px solid #E4DDD3; background: #FFFFFF; padding: 6px 6px 14px;">
+    <a href="MiQR.dc.html" style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 0; color: #5E5750; font-size: 11px; font-weight: 600;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><path d="M14 14h3v3h-3z"></path><path d="M20 17v4"></path></svg>
+      <span>Mi QR</span>
+    </a>
+    <a href="MiMoto.dc.html" aria-current="page" style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 0; color: {{accent}}; font-size: 11px; font-weight: 600;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="16.5" r="3.5"></circle><circle cx="18.5" cy="16.5" r="3.5"></circle><path d="M5.5 16.5h5l4-7h3"></path><path d="M12 9.5l3 4"></path></svg>
+      <span>Mi moto</span>
+    </a>
+    <a href="MiHistorial.dc.html" style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 0; color: #5E5750; font-size: 11px; font-weight: 600;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+      <span>Historial</span>
+    </a>
+  </nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7A1B3D","options":["#7A1B3D","#143A5C","#1C6B46","#141413"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#7A1B3D' };
+  }
+}
+</script>
+</body>
+</html>

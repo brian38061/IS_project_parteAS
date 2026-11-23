@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Registrar motocicleta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;background:#F4F1EC;}
+a{color:#7A1B3D;}a:hover{color:#5C1230;}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F4F1EC; overflow: hidden;">
+
+  <div style="height: 64px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: #FFFFFF; border-bottom: 1px solid #E4DDD3;">
+    <a href="Registro.dc.html" aria-label="Regresar" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #171310;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+    </a>
+    <h1 style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 19px; font-weight: 600; color: #171310;">Tu motocicleta</h1>
+    <span style="margin-left: auto; font-size: 12px; font-weight: 600; color: #5E5750;">Paso 2 de 2</span>
+  </div>
+
+  <div style="flex-grow: 1; padding: 20px; display: flex; flex-direction: column; gap: 16px;">
+
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5750;">Documentos</span>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+        <button type="button" style="height: 140px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; padding: 0 10px; border: 1.5px dashed #C9C0B4; border-radius: 16px; background: #FFFFFF; color: #5E5750; font-family: 'IBM Plex Sans', sans-serif; cursor: pointer;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"></rect><path d="M8.5 7l1.4-2.5h4.2L15.5 7"></path><circle cx="12" cy="13.5" r="3.4"></circle></svg>
+          <span style="font-size: 14px; font-weight: 600; color: #171310; text-align: center;">Foto de la moto</span>
+          <span style="font-size: 11px; text-align: center;">De lado, placa visible</span>
+        </button>
+        <button type="button" style="height: 140px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; padding: 0 10px; border: 1.5px dashed #C9C0B4; border-radius: 16px; background: #FFFFFF; color: #5E5750; font-family: 'IBM Plex Sans', sans-serif; cursor: pointer;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13.5h6"></path><path d="M9 17h4"></path></svg>
+          <span style="font-size: 14px; font-weight: 600; color: #171310; text-align: center;">Tarjeta de circulación</span>
+          <span style="font-size: 11px; text-align: center;">Foto o PDF</span>
+        </button>
+      </div>
+      <span style="font-size: 12px; line-height: 1.5; color: #5E5750;">Las dos son obligatorias. La placa de la tarjeta debe coincidir con la que capturas abajo.</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <label for="placa" style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5750;">Placa</label>
+      <input id="placa" type="text" placeholder="ABC-123" style="height: 52px; box-sizing: border-box; border: 1px solid #DCD5CB; border-radius: 12px; padding: 0 14px; font-family: 'Archivo', sans-serif; font-size: 17px; font-weight: 600; letter-spacing: 0.08em; color: #171310; background: #FFFFFF; text-transform: uppercase;">
+      <span style="font-size: 12px; color: #5E5750;">¿Tu moto no tiene placa? Repórtalo en la caseta para registro manual.</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <label for="marca" style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5750;">Marca</label>
+        <input id="marca" type="text" placeholder="Italika" style="height: 52px; box-sizing: border-box; border: 1px solid #DCD5CB; border-radius: 12px; padding: 0 14px; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; color: #171310; background: #FFFFFF;">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <label for="color" style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5750;">Color</label>
+        <input id="color" type="text" placeholder="Negro" style="height: 52px; box-sizing: border-box; border: 1px solid #DCD5CB; border-radius: 12px; padding: 0 14px; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; color: #171310; background: #FFFFFF;">
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <label for="modelo" style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5750;">Modelo y año</label>
+      <input id="modelo" type="text" placeholder="FT150 · 2021" style="height: 52px; box-sizing: border-box; border: 1px solid #DCD5CB; border-radius: 12px; padding: 0 14px; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; color: #171310; background: #FFFFFF;">
+    </div>
+
+    <div style="border: 1px solid #E2CBD4; background: #FBF2F5; border-radius: 12px; padding: 12px 14px;">
+      <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #4A2130;">Solo puedes tener una motocicleta activa. Para cambiarla, primero das de baja la actual desde la app.</p>
+    </div>
+
+    <a href="MiQR.dc.html" style="height: 52px; margin-top: auto; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: {{accent}}; color: #FFFFFF; font-family: 'Archivo', sans-serif; font-size: 16px; font-weight: 600;">Guardar y generar mi QR</a>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7A1B3D","options":["#7A1B3D","#143A5C","#1C6B46","#141413"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#7A1B3D' };
+  }
+}
+</script>
+</body>
+</html>

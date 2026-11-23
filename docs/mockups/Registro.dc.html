@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Crear cuenta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;background:#F4F1EC;}
+a{color:#7A1B3D;}a:hover{color:#5C1230;}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F4F1EC; overflow: hidden;">
+
+  <div style="height: 64px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: #FFFFFF; border-bottom: 1px solid #E4DDD3;">
+    <a href="Main.dc.html" aria-label="Regresar" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #171310;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+    </a>
+    <h1 style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 19px; font-weight: 600; color: #171310;">Crear cuenta</h1>
+    <span style="margin-left: auto; font-size: 12px; font-weight: 600; color: #5E5750;">Paso 1 de 2</span>
+  </div>
+
+  <div style="flex-grow: 1; padding: 20px; display: flex; flex-direction: column; gap: 14px;">
+
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <label for="nombre" style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5750;">Nombre completo</label>
+      <input id="nombre" type="text" placeholder="Nombre y apellidos" style="height: 52px; box-sizing: border-box; border: 1px solid #DCD5CB; border-radius: 12px; padding: 0 14px; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; color: #171310; background: #FFFFFF;">
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <label for="boleta" style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5750;">Boleta o número de empleado</label>
+      <input id="boleta" type="text" placeholder="2022630123" style="height: 52px; box-sizing: border-box; border: 1px solid #DCD5CB; border-radius: 12px; padding: 0 14px; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; color: #171310; background: #FFFFFF;">
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <label for="mail" style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5750;">Correo institucional</label>
+      <input id="mail" type="email" placeholder="tu.cuenta@alumno.ipn.mx" style="height: 52px; box-sizing: border-box; border: 1px solid #DCD5CB; border-radius: 12px; padding: 0 14px; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; color: #171310; background: #FFFFFF;">
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <label for="pw1" style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5750;">Contraseña</label>
+      <input id="pw1" type="password" placeholder="••••••••" style="height: 52px; box-sizing: border-box; border: 1px solid #DCD5CB; border-radius: 12px; padding: 0 14px; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; color: #171310; background: #FFFFFF;">
+      <span style="font-size: 12px; color: #5E5750;">Mínimo 8 caracteres y distinta de tu boleta.</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <label for="pw2" style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5750;">Confirmar contraseña</label>
+      <input id="pw2" type="password" placeholder="••••••••" style="height: 52px; box-sizing: border-box; border: 1px solid #DCD5CB; border-radius: 12px; padding: 0 14px; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; color: #171310; background: #FFFFFF;">
+    </div>
+
+    <div style="display: flex; align-items: flex-start; gap: 10px; padding-top: 2px;">
+      <input id="aviso" type="checkbox" style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: #7A1B3D;">
+      <label for="aviso" style="font-size: 13px; line-height: 1.45; color: #3B3631;">Acepto el aviso de privacidad y el uso de mis datos para el control de acceso.</label>
+    </div>
+
+    <button type="button" style="height: 52px; margin-top: 4px; border: none; border-radius: 12px; background: {{accent}}; color: #FFFFFF; font-family: 'Archivo', sans-serif; font-size: 16px; font-weight: 600; cursor: pointer;">Continuar</button>
+
+    <a href="Main.dc.html" style="align-self: center; font-size: 14px; font-weight: 500; padding: 8px;">Ya tengo cuenta</a>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7A1B3D","options":["#7A1B3D","#143A5C","#1C6B46","#141413"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#7A1B3D' };
+  }
+}
+</script>
+</body>
+</html>

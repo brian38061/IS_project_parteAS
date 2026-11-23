@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mi credencial QR</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;background:#F4F1EC;}
+a{color:#7A1B3D;}a:hover{color:#5C1230;}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F4F1EC; overflow: hidden;">
+
+  <div style="height: 64px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: #FFFFFF; border-bottom: 1px solid #E4DDD3;">
+    <h1 style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 19px; font-weight: 600; color: #171310;">Mi credencial</h1>
+    <a href="Perfil.dc.html" aria-label="Mi perfil" style="margin-left: auto; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #171310;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c0-3.6 3.1-5.5 7-5.5s7 1.9 7 5.5"></path></svg>
+    </a>
+  </div>
+
+  <div style="flex-grow: 1; padding: 24px 20px; display: flex; flex-direction: column; align-items: center; gap: 18px;">
+
+    <p style="margin: 0; font-size: 14px; line-height: 1.45; color: #3B3631; text-align: center;">Muestra este código al guardia en la caseta.</p>
+
+    <div style="width: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E7E0D6; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 18px;">
+
+      <div style="display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); width: 250px; height: 250px;">
+        <sc-for list="{{qr}}" as="m" hint-placeholder-count="625">
+          <div style="background: {{m.bg}};"></div>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 14px; background: #E8F2EC; border-radius: 999px;">
+        <span style="width: 8px; height: 8px; border-radius: 50%; background: #1C6B46;"></span>
+        <span style="font-size: 13px; font-weight: 600; color: #14502F;">Vigente · se renueva en 00:27</span>
+      </div>
+
+      <div style="width: 100%; height: 1px; background: #EDE7DE;"></div>
+
+      <div style="width: 100%; display: flex; flex-direction: column; gap: 4px; align-items: center;">
+        <span style="font-family: 'Archivo', sans-serif; font-size: 18px; font-weight: 600; color: #171310;">Brian González Flores</span>
+        <span style="font-size: 13px; color: #5E5750;">Boleta 2022630123</span>
+        <span style="margin-top: 6px; font-family: 'Archivo', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: 0.1em; color: {{accent}};">ABC-123</span>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 8px; padding: 0 12px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E5750" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path></svg>
+      <span style="font-size: 12px; line-height: 1.45; color: #5E5750;">La captura de pantalla está bloqueada por seguridad.</span>
+    </div>
+  </div>
+
+  <nav style="margin-top: auto; display: flex; border-top: 1px solid #E4DDD3; background: #FFFFFF; padding: 6px 6px 14px;">
+    <a href="MiQR.dc.html" aria-current="page" style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 0; color: {{accent}}; font-size: 11px; font-weight: 600;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><path d="M14 14h3v3h-3z"></path><path d="M20 17v4"></path></svg>
+      <span>Mi QR</span>
+    </a>
+    <a href="MiMoto.dc.html" style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 0; color: #5E5750; font-size: 11px; font-weight: 600;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="16.5" r="3.5"></circle><circle cx="18.5" cy="16.5" r="3.5"></circle><path d="M5.5 16.5h5l4-7h3"></path><path d="M12 9.5l3 4"></path></svg>
+      <span>Mi moto</span>
+    </a>
+    <a href="MiHistorial.dc.html" style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 0; color: #5E5750; font-size: 11px; font-weight: 600;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+      <span>Historial</span>
+    </a>
+  </nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7A1B3D","options":["#7A1B3D","#143A5C","#1C6B46","#141413"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var accent = this.props.accent ?? '#7A1B3D';
+    var n = 25;
+    var finders = [[0, 0], [n - 7, 0], [0, n - 7]];
+    var mods = [];
+    for (var y = 0; y < n; y++) {
+      for (var x = 0; x < n; x++) {
+        var inFinder = null;
+        for (var k = 0; k < finders.length; k++) {
+          var ox = finders[k][0];
+          var oy = finders[k][1];
+          if (x >= ox && x < ox + 7 && y >= oy && y < oy + 7) {
+            var dx = x - ox;
+            var dy = y - oy;
+            var edge = (dx === 0 || dx === 6 || dy === 0 || dy === 6);
+            var core = (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4);
+            inFinder = edge || core;
+          }
+        }
+        var on;
+        if (inFinder !== null) {
+          on = inFinder;
+        } else {
+          var h = ((x + 1) * 73856093) ^ ((y + 1) * 19349663) ^ ((x + y + 3) * 83492791);
+          on = ((h >>> 0) % 100) < 46;
+        }
+        mods.push({ bg: on ? '#171310' : 'transparent' });
+      }
+    }
+    return { accent: accent, qr: mods };
+  }
+}
+</script>
+</body>
+</html>
