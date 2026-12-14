@@ -3,16 +3,22 @@ package com.brian.is_project_v100.feature.auth
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.brian.is_project_v100.data.ChangePasswordRequest
-import com.brian.is_project_v100.data.RetrofitInstance
+import com.brian.is_project_v100.data.GuardiaAuthRepositorio
+import com.brian.is_project_v100.data.MENSAJE_SIN_CONEXION
+import com.brian.is_project_v100.data.Resultado
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class ChangePasswordViewModel (private val numEmpleado: String) : ViewModel(){
+    private val repositorio = GuardiaAuthRepositorio()
     private val _uiState = MutableStateFlow(ChangePasswordUiState())
     val uiState: StateFlow<ChangePasswordUiState> = _uiState
+
+    fun onCurrentPasswordChange(value: String) {
+        _uiState.update { it.copy(currentPassword = value, errorMensaje = null) }
+    }
 
     fun onNewPasswordChange(value: String){
         _uiState.update { it.copy(newPassword = value, errorMensaje = null) }
@@ -25,6 +31,10 @@ class ChangePasswordViewModel (private val numEmpleado: String) : ViewModel(){
     fun changePassword() {
         val current = _uiState.value
 
+        if (current.currentPassword.isBlank()) {
+            _uiState.update { it.copy(errorMensaje = "Escribe tu contraseña actual") }
+            return
+        }
         if (current.newPassword.isBlank()) {
             _uiState.update { it.copy(errorMensaje = "La contraseña no puede estar vacía") }
             return
@@ -34,7 +44,7 @@ class ChangePasswordViewModel (private val numEmpleado: String) : ViewModel(){
             return
         }
         if (current.newPassword == numEmpleado) {
-            _uiState.update { it.copy(errorMensaje = "No puede ser igual a tu número de matrícula") }
+            _uiState.update { it.copy(errorMensaje = "No puede ser igual a tu número de empleado") }
             return
         }
         if (current.newPassword != current.confirmPassword) {
@@ -43,20 +53,13 @@ class ChangePasswordViewModel (private val numEmpleado: String) : ViewModel(){
         }
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMensaje = null) }
-            try {
-                val response = RetrofitInstance.api.changePassword(
-                    ChangePasswordRequest(numEmpleado = numEmpleado, newPassword = current.newPassword)
-                )
-                if (response.isSuccessful) {
-                    _uiState.update { it.copy(isLoading = false, isChangeSuccessful = true) }
-                } else {
-                    _uiState.update {
-                        it.copy(isLoading = false, errorMensaje = "No se pudo cambiar la contraseña")
-                    }
+            when (val resultado = repositorio.cambiarPassword(current.currentPassword, current.newPassword)) {
+                is Resultado.Exito -> _uiState.update { it.copy(isLoading = false, isChangeSuccessful = true) }
+                is Resultado.Error -> _uiState.update {
+                    it.copy(isLoading = false, errorMensaje = resultado.mensaje ?: "No se pudo cambiar la contraseña")
                 }
-            } catch (e: Exception) {
-                _uiState.update {
-                    it.copy(isLoading = false, errorMensaje = "No se pudo conectar al servidor")
+                Resultado.SinConexion -> _uiState.update {
+                    it.copy(isLoading = false, errorMensaje = MENSAJE_SIN_CONEXION)
                 }
             }
         }

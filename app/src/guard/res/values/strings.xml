@@ -1,0 +1,4 @@
+<resources>
+    <!-- Nombre de la app de la caseta (sobreescribe el de app/src/main). -->
+    <string name="app_name">Caseta ESCOM</string>
+</resources>

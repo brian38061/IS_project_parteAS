@@ -2,15 +2,21 @@ package com.brian.is_project_v100.ui.theme
 
 import android.app.Activity
 import android.os.Build
+import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import com.brian.is_project_v100.ui.user.Fondo
 
 val GuindaIPN = Color(0xFF9A5768)
 
@@ -54,7 +60,17 @@ fun IS_Project_v100Theme(
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
+        typography = Typography
+    ) {
+        // Android 15 dibuja la app detrás de la barra de gestos de abajo: se deja ese espacio libre
+        // para que el último botón de cada pantalla no quede tapado. (Cada pantalla ya respeta la barra de arriba.)
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Fondo)
+                .navigationBarsPadding()
+        ) {
+            content()
+        }
+    }
 }

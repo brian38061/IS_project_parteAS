@@ -1,0 +1,4 @@
+<resources>
+    <!-- Nombre de la app del alumno o docente (sobreescribe el de app/src/main). -->
+    <string name="app_name">Mi Moto ESCOM</string>
+</resources>
