@@ -2,12 +2,13 @@ package com.brian.is_project_v100.data
 
 import android.content.Context
 import android.content.SharedPreferences
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 /**
  * Sesión guardada en el teléfono (SharedPreferences), para no pedir login cada vez que se abre la app.
- * La usan las dos apps; cada una tiene su propio archivo porque su applicationId es distinto.
+ * Sesión única para la aplicación; al salir se limpian token, rol, perfil y caseta.
  * Los datos de cada app (nombre, correo, caseta...) se leen con [leer] desde `SesionUser` o `SesionGuardia`.
  */
 object SesionGuardada {
@@ -50,8 +51,14 @@ object SesionGuardada {
     }
 
     fun cerrar() {
+        val previousToken = token
         prefs?.edit()?.clear()?.apply()
         _activa.value = false
+        if (previousToken != null) {
+            kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
+                runCatching { RetrofitInstance.api.logout("Bearer $previousToken") }
+            }
+        }
     }
 
     /** Cierra la sesión solo si el token rechazado es el actual (una petición vieja no debe tumbar un login nuevo). */

@@ -1,4 +1,5 @@
 import java.util.Properties
+import java.net.URI
 
 plugins {
     alias(libs.plugins.android.application)
@@ -15,22 +16,27 @@ android {
         applicationId = "com.brian.is_project_v100"
         minSdk = 24
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 4
+        versionName = "1.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        // Dirección del backend. Por omisión localhost (celular por USB con `adb reverse tcp:8080 tcp:8080`).
-        // Para probar por Wi-Fi, agregar en local.properties (no se sube al repo):
-        //   controlmotos.baseUrl=http://192.168.1.50:8080/
+        // Una sola aplicación; el servidor determina el rol de la cuenta.
         val propiedadesLocales = Properties()
         rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { propiedadesLocales.load(it) }
-        val baseUrl = propiedadesLocales.getProperty("controlmotos.baseUrl") ?: "http://localhost:8080/"
-        buildConfigField("String", "BASE_URL", "\"$baseUrl\"")
+        val baseUrl = providers.gradleProperty("controlmotos.baseUrl").orNull
+            ?: propiedadesLocales.getProperty("controlmotos.baseUrl")
+            ?: "https://devshark.com.mx/"
+        val endpoint = URI(baseUrl)
+        require(endpoint.scheme in listOf("https", "http") && endpoint.host != null
+            && endpoint.userInfo == null && endpoint.query == null && endpoint.fragment == null
+            && endpoint.path.endsWith("/")) { "controlmotos.baseUrl debe terminar en /" }
+        buildConfigField("String", "BASE_URL", "\"" + endpoint.toASCIIString() + "\"")
     }
 
     buildTypes {
         release {
+            buildConfigField("String", "BASE_URL", "\"https://devshark.com.mx/\"")
             optimization {
                 enable = false
             }
@@ -45,20 +51,7 @@ android {
         buildConfig = true
     }
 
-    flavorDimensions += "perfil"
 
-    productFlavors {
-        create("guard") {
-            dimension = "perfil"
-            applicationIdSuffix = ".guard"
-            versionNameSuffix = "-guard"
-        }
-        create("user") {
-            dimension = "perfil"
-            applicationIdSuffix = ".user"
-            versionNameSuffix = "-user"
-        }
-    }
 }
 
 dependencies {
@@ -83,11 +76,11 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
     implementation("androidx.compose.material:material-icons-extended:1.7.5")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
-    // Solo el flavor user dibuja el QR (sin cámara; el escaneo es del guardia).
-    "userImplementation"("com.google.zxing:core:3.5.3")
-    // Solo el flavor guard usa la cámara para leer el QR (la app user no pide permiso de cámara).
-    "guardImplementation"("androidx.camera:camera-camera2:1.4.2")
-    "guardImplementation"("androidx.camera:camera-lifecycle:1.4.2")
-    "guardImplementation"("androidx.camera:camera-view:1.4.2")
-    "guardImplementation"("com.google.mlkit:barcode-scanning:17.3.0")
+    // El propietario muestra QR; el guardia accede a cámara sólo al operar el escáner.
+    implementation("com.google.zxing:core:3.5.3")
+
+    implementation("androidx.camera:camera-camera2:1.4.2")
+    implementation("androidx.camera:camera-lifecycle:1.4.2")
+    implementation("androidx.camera:camera-view:1.4.2")
+    implementation("com.google.mlkit:barcode-scanning:17.3.0")
 }

@@ -24,3 +24,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "IS_Project_v1.0.0"
 include(":app")
+
+project(":app").projectDir = file("app")

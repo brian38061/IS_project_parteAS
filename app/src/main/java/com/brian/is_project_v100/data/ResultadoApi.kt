@@ -53,6 +53,8 @@ suspend inline fun <reified T> llamarApi(
         } else {
             leerError(response.code(), response.errorBody()?.string())
         }
+    } catch (e: kotlinx.coroutines.CancellationException) {
+        throw e
     } catch (e: IOException) {
         Log.e(etiqueta, "Falla de conexión", e)
         Resultado.SinConexion
