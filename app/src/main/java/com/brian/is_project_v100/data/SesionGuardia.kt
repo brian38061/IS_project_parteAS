@@ -2,7 +2,7 @@ package com.brian.is_project_v100.data
 
 /**
  * Sesión del guardia, guardada en el teléfono ([SesionGuardada]). Vive en `main` porque el login
- * del guardia (`feature/auth`) también está ahí, pero solo la usa la app de la caseta.
+ * del guardia (`feature/auth`) también está ahí, y la usa el portal del guardia dentro de la misma aplicación.
  */
 object SesionGuardia {
 
@@ -12,7 +12,7 @@ object SesionGuardia {
     private const val CLAVE_CASETA = "caseta"
 
     val token: String?
-        get() = SesionGuardada.token
+        get() = SesionGuardada.token.takeIf { SesionGuardada.leer("rol") == "GUARDIA" }
 
     val nombre: String
         get() = SesionGuardada.leer(CLAVE_NOMBRE).orEmpty()
@@ -38,6 +38,7 @@ object SesionGuardia {
         SesionGuardada.iniciar(
             token,
             mapOf(
+                "rol" to "GUARDIA",
                 CLAVE_NOMBRE to nombre,
                 CLAVE_NUM_EMPLEADO to numEmpleado,
                 CLAVE_CAMBIO_PENDIENTE to cambioPendiente.toString()

@@ -23,3 +23,11 @@ local.properties
 /storage/uploads/*
 !storage/logs/.gitkeep
 !storage/uploads/.gitkeep
+
+# Android: archivos generados y secretos de firma
+**/build/
+**/.gradle/
+**/.kotlin/
+*.jks
+*.keystore
+keystore.properties

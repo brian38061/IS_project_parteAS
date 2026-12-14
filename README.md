@@ -1,3 +1,15 @@
+# DevShark Android 1.3
+
+Una sola aplicación para propietario y guardia. Usa https://devshark.com.mx/.
+El servidor decide el rol. El propietario envía datos y documentos para
+aprobación administrativa, sin códigos de correo ni padrón previo.
+
+Guía Android: [docs/ANDROID_DEVSHARK.md](docs/ANDROID_DEVSHARK.md).
+El PHP incluido debajo corresponde al backend anterior de referencia; el
+backend activo se mantiene en ProyectoWebIS.
+
+---
+
 # Control de Motocicletas IPN — MVP MVC
 
 Aplicación web PHP MVC para XAMPP y MySQL. El MVP implementa autenticación, roles, usuarios, motocicletas, credenciales QR, entradas/salidas, incidencias, dashboard y auditoría.
